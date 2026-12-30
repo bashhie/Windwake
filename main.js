@@ -5,6 +5,7 @@ import {Ride} from './simulation.js';
 import {createSea} from './sea.js';
 import {attachRig} from './rig.js';
 import {createSpray} from './spray.js';
+import {controls} from './controls.js';
 import {installWorldTaste} from './world-taste-hook.js';
 
 const canvas=document.querySelector('canvas');
@@ -45,19 +46,14 @@ function resize(){
   bloom.setSize(canvas.width/2,canvas.height/2);
 }
 resize();addEventListener('resize',resize);
-let ride=new Ride(),view='hero',rate=1,prev=0,accumulator=0,paused=false;
-const keys=new Set();
-addEventListener('keydown',e=>{
-  keys.add(e.code);
-  if(e.code==='Space'&&!e.repeat)paused=!paused;
-});
-addEventListener('keyup',e=>keys.delete(e.code));
-addEventListener('blur',()=>keys.clear());
-function axis(a,b){return +(keys.has(a)||keys.has(b));}
+let ride=new Ride(),view='hero',rate=1,prev=0,accumulator=0;
+const input=controls(canvas);
+addEventListener('resize',draw);
 function draw(){
   sea(ride);rig(ride,view);
   if(ride.t===0)spray.sample(ride,true);
   spray.update(ride,canvas.height);
+  input.update(ride);
   light.target.position.set(0,camera.position.y-.24,-.32);
   light.position.copy(light.target.position).addScaledVector(sun,3);
   renderer.setRenderTarget(hdr);
@@ -67,8 +63,7 @@ function draw(){
 }
 function advance(seconds){
   accumulator+=seconds;
-  const steer=axis('KeyD','ArrowRight')-axis('KeyA','ArrowLeft');
-  const trim=axis('KeyW','ArrowUp')-axis('KeyS','ArrowDown');
+  const steer=input.steer,trim=input.power;
   while(accumulator>=1/120){ride.step(1/120,steer,trim);spray.sample(ride);accumulator-=1/120;}
   draw();
 }
@@ -78,5 +73,5 @@ window.__worldTaste.advance=advance;
 draw();
 renderer.setAnimationLoop(now=>{
   const dt=Math.max(0,Math.min((now-prev)*.001,.067));prev=now;
-  if(!paused&&rate>0)advance(dt*rate);
+  if(!input.paused&&rate>0)advance(dt*rate);
 });

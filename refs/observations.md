@@ -1,0 +1,5 @@
+# Visual targets
+
+- **Hero / motion** — The Hatteras and Hutchinson frames show a long, mostly clear span of air between rider and sail. The leading edge is a stiff arch with narrow tips and dark end panels. The spray forms a low pale wedge that fades quickly into pinpoints. Keep the sky between the bar and kite visible, with fine taut lines. The rider will be close enough that the bar fills roughly half the view.
+- **Wide** — In the three Cape Town photos the brightest horizon is yellow-white fading through apricot. Shafts from breaks in the cloud converge on a single low sun. Sunset sheen breaks up in little strips over the water, confined to a narrow column. The second image has a particularly good ratio of choppy dark sea to bright sky near the horizon.
+- **Ocean** — The shot at Miyajima has overlapping headlands that lose contrast rapidly. Near water has nearly black troughs, with distinct short ripples across longer ones. The sun in the second photo is too red for this earlier time of day. The painting in the search results is excluded from the photographic targets.

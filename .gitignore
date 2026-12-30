@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.world-check/
+sky-list.json
+studies/
